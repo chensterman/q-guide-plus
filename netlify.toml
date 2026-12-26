@@ -1,0 +1,4 @@
+# Production is on Vercel. Skip leftover Netlify builds so they no longer
+# post failing checks on pull requests.
+[build]
+  ignore = "true"

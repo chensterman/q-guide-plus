@@ -49,6 +49,8 @@ Each script hardcodes its CSV path. `python/qscrape.py` writes `spring2023.csv`.
 
 Production is the Vercel project at [https://q-guide-plus.vercel.app](https://q-guide-plus.vercel.app). The Vue app and `app/api` are deployed together. This repo has no `vercel.json`. Project settings live in Vercel.
 
+A leftover Netlify site is still linked to this repository. `netlify.toml` skips those builds so Netlify no longer fails pull request checks. Unlink or delete that Netlify site to remove the checks entirely.
+
 ## Current behavior
 
 `GET /api/query` applies the filters sent by the query page. Catalog, title, and instructor use case-insensitive contains matching. Department and term use exact matching. Rating, enrollment, workload, recommendability, and sentiment sliders use inclusive min and max bounds.
