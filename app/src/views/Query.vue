@@ -93,7 +93,7 @@
           color="#f8e8ca"
         ></v-progress-circular>
       </div>
-      <Course v-for="c in this.courses" v-bind:key="c" :course="c" />
+      <Course v-for="(c, index) in this.courses" v-bind:key="c._id || index" :course="c" />
     </v-card>
   </div>
 </template>
@@ -143,8 +143,14 @@
         finalq = finalq.slice(1);
         if (finalq !== "") {
           finalq = "?" + finalq;
-          this.courses = await API.query(finalq);
-          this.results = String(this.courses.length) + " Results";
+          try {
+            const courses = await API.query(finalq);
+            this.courses = Array.isArray(courses) ? courses : [];
+            this.results = String(this.courses.length) + " Results";
+          } catch (error) {
+            this.courses = [];
+            this.results = "Search failed";
+          }
         }
         this.loading = false;
       },
