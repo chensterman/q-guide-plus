@@ -1,6 +1,6 @@
 # QGuide+
 
-QGuide+ is a search app for Harvard course evaluations. The live site is [https://q-guide-plus.vercel.app](https://q-guide-plus.vercel.app). The About page and the term list cover evaluations through 2023 Spring.
+QGuide+ is a search app for Harvard course evaluations. The live sites are [https://www.qguideplus.com](https://www.qguideplus.com) and [https://q-guide-plus.vercel.app](https://q-guide-plus.vercel.app). The About page and the term list cover evaluations through 2023 Spring.
 
 The frontend is a Vue 2 and Vuetify app in `app/`. Search requests go to a Vercel serverless function, which reads courses from MongoDB.
 
@@ -25,7 +25,7 @@ npm run serve
 npm run build
 ```
 
-`npm run serve` starts the Vue dev server. The client always requests `https://q-guide-plus.vercel.app/api/query`, including during local development, so search uses the production database. The dev-server proxy in `app/vue.config.js` targets `http://localhost:5000`. This repo does not include a process on that port.
+`npm run serve` starts the Vue dev server. The client requests `/api/query` on the current origin. In production that is the Vercel serverless function on the same host, including `www.qguideplus.com`. During local development, `app/vue.config.js` proxies `/api` to `https://q-guide-plus.vercel.app`, so search uses the production database.
 
 ## Environment
 
@@ -47,7 +47,7 @@ Each script hardcodes its CSV path. `python/qscrape.py` writes `spring2023.csv`.
 
 ## Deploy
 
-Production is the Vercel project at [https://q-guide-plus.vercel.app](https://q-guide-plus.vercel.app). The Vue app and `app/api` are deployed together. This repo has no `vercel.json`. Project settings live in Vercel.
+Production is the Vercel project at [https://q-guide-plus.vercel.app](https://q-guide-plus.vercel.app), also served at [https://www.qguideplus.com](https://www.qguideplus.com). The Vue app and `app/api` are deployed together. This repo has no `vercel.json`. Project settings live in Vercel.
 
 A leftover Netlify site is still linked to this repository. `netlify.toml` skips those builds so Netlify no longer fails pull request checks. Unlink or delete that Netlify site to remove the checks entirely.
 

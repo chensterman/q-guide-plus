@@ -4,6 +4,11 @@ module.exports = {
   transpileDependencies: ['vuetify'],
   outputDir: 'dist',
   devServer: {
-    proxy: "http://localhost:5000",
+    proxy: {
+      '/api': {
+        target: 'https://q-guide-plus.vercel.app',
+        changeOrigin: true,
+      },
+    },
   },
 };
