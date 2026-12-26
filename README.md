@@ -51,8 +51,6 @@ Production is the Vercel project at [https://q-guide-plus.vercel.app](https://q-
 
 ## Current behavior
 
-Search returns the full course collection. Filters from the query page are not applied.
+`GET /api/query` applies the filters sent by the query page. Catalog, title, and instructor use case-insensitive contains matching. Department and term use exact matching. Rating, enrollment, workload, recommendability, and sentiment sliders use inclusive min and max bounds.
 
-`app/api/query.js` stores operators as numeric object keys. `Object.entries` yields those keys as strings, and the handler compares them with numeric `===` checks, so no text filter is added and the MongoDB query stays empty. Range filters arrive as names like `courseRating.overall.min`. The handler splits only on the first dot, so those fields never match the filter map.
-
-Recommendability, workload, comment sentiment, instructor feedback, and timeliness appear in the query page and are written by `python/dbinsert.py`. They are absent from the API filter map. The Mongoose model in `app/api/models/course.js` also omits `courseEval` and those extra instructor-rating fields.
+The Mongoose model in `app/api/models/course.js` includes `courseEval` and the instructor `feedback` and `returning` fields written by `python/dbinsert.py`.

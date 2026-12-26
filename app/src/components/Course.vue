@@ -2,32 +2,32 @@
     <v-card class="pa-5 ma-10" color="#f8e8ca">
         <v-row>
             <v-col cols=4>
-                <v-btn class="mb-2" :href="this.course['courseSummary']['url']" target="_blank">
-                    <div class="catalog">{{ this.course["courseSummary"]["catalog"] }}</div>
+                <v-btn class="mb-2" :href="summary.url" target="_blank">
+                    <div class="catalog">{{ summary.catalog }}</div>
                     <v-icon color="#B71C1C">mdi-open-in-new</v-icon> 
                 </v-btn>
-                <div class="title">{{ this.course["courseSummary"]["title"] }}</div>
+                <div class="title">{{ summary.title }}</div>
                 <v-divider class="ma-2"/>
-                <div>Instructor - {{ this.course["courseSummary"]["instructor"] }}</div>
+                <div>Instructor - {{ summary.instructor }}</div>
                 <v-divider class="ma-2"/>
-                <div>Department - {{ this.course["courseSummary"]["department"] }}</div>
+                <div>Department - {{ summary.department }}</div>
                 <v-divider class="ma-2"/>
-                <div>Term - {{ this.course["courseSummary"]["term"] }}</div>
+                <div>Term - {{ summary.term }}</div>
             </v-col>
 
             <v-col>
                 <div class="cardtitle">Course Ratings</div>
                 <div class="d-flex flex-row justify-space-around">
-                    <div class="center" v-for="(value, key) in this.course['courseRating']" v-bind:key="(value, key)">
-                        <div :style="colorMap(value, 2, 5)">{{ value }}</div>
+                    <div class="center" v-for="(value, key) in ratings" v-bind:key="key">
+                        <div :style="colorMap(value, 2, 5)">{{ displayValue(value) }}</div>
                         <div class="key">{{ key.charAt(0).toUpperCase() + key.slice(1) }}</div>
                     </div>
                 </div>
                 <v-divider class="ma-2"/>
                 <div class="cardtitle">Instructor Ratings</div>
                 <div class="d-flex flex-row justify-space-around">
-                    <div class="center" v-for="(value, key) in this.course['instructorRating']" v-bind:key="(value, key)">
-                        <div :style="colorMap(value, 2, 5)">{{ value }}</div>
+                    <div class="center" v-for="(value, key) in instructorRatings" v-bind:key="key">
+                        <div :style="colorMap(value, 2, 5)">{{ displayValue(value) }}</div>
                         <div class="key">{{ key.charAt(0).toUpperCase() + key.slice(1) }}</div>
                     </div>
                 </div>
@@ -35,24 +35,24 @@
                 <div class="cardtitle">Evaluations</div>
                 <div class="d-flex flex-row justify-space-around">
                     <div class="center">
-                        <div>{{ this.course['courseStat']['enrollment'] }}</div>
+                        <div>{{ displayValue(stat.enrollment) }}</div>
                         <div class="key">Enrollment</div>
                     </div>
                     <div class="center">
-                        <div>{{ this.course['courseStat']['responses'] }}</div>
+                        <div>{{ displayValue(stat.responses) }}</div>
                         <div class="key">Responses</div>
                     </div>
                     <div class="center">
-                        <div>{{ this.course['courseEval']['workload'] }}</div>
+                        <div>{{ displayValue(evaluation.workload) }}</div>
                         <div class="key">Workload</div>
                     </div>
                     <div class="center">
-                        <div :style="colorMap(this.course['courseEval']['recommend'], 2, 5)">{{ this.course['courseEval']['recommend'] }}</div>
+                        <div :style="colorMap(evaluation.recommend, 2, 5)">{{ displayValue(evaluation.recommend) }}</div>
                         <div class="key">Recommendability</div>
                     </div>
                     <div class="center">
-                        <div :style="colorMap(this.course['courseEval']['sentiment'], 0, 1)">
-                            {{ Math.round(this.course['courseEval']['sentiment'] * 100) / 100 }} {{ emojiMap(this.course['courseEval']['sentiment'], 0, 1) }}
+                        <div :style="colorMap(evaluation.sentiment, 0, 1)">
+                            {{ sentimentLabel }}
                         </div>
                         <div class="key">Sentiment</div>
                     </div>
@@ -71,9 +71,39 @@
             required: true,
         },
     },
+    computed: {
+        summary() {
+            return this.course.courseSummary || {};
+        },
+        ratings() {
+            return this.course.courseRating || {};
+        },
+        instructorRatings() {
+            return this.course.instructorRating || {};
+        },
+        stat() {
+            return this.course.courseStat || {};
+        },
+        evaluation() {
+            return this.course.courseEval || {};
+        },
+        sentimentLabel() {
+            const value = this.evaluation.sentiment;
+            if (value === undefined || value === null || value === "") {
+                return "";
+            }
+            return (Math.round(value * 100) / 100) + " " + this.emojiMap(value, 0, 1);
+        },
+    },
     methods: {
+        displayValue(value) {
+            if (value === undefined || value === null || value === "") {
+                return "";
+            }
+            return value;
+        },
         colorMap(value, min, max) {
-            if (!value) {
+            if (value === undefined || value === null || value === "") {
                 return "";
             }
 
@@ -94,7 +124,7 @@
             }
         },
         emojiMap(value, min, max){
-            if (!value) {
+            if (value === undefined || value === null || value === "") {
                 return "";
             }
             if (value < min) {

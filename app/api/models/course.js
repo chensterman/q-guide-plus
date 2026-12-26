@@ -29,7 +29,14 @@ const courseSchema = mongoose.Schema({
         accessibility: Number,
         enthusiasm: Number,
         encouragement: Number,
-    }
+        feedback: Number,
+        returning: Number,
+    },
+    courseEval: {
+        workload: Number,
+        recommend: Number,
+        sentiment: Number,
+    },
 });
 
 module.exports = mongoose.models.Course || mongoose.model("Course", courseSchema);
